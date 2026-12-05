@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 PAGES=['index','aso','support','privacy-policy','terms','data-deletion']
 LANGS={'en':'English','fr':'Français','it':'Italiano','de':'Deutsch','es':'Español','ru':'Русский'}
 LABELS={'en':'Language','fr':'Langue','it':'Lingua','de':'Sprache','es':'Idioma','ru':'Язык'}
-VERSION='20261110a'
+VERSION='20261205a'
 def target(page,lang):return page+('' if lang=='en' else '-'+lang)+'.html'
 def local_link(url,lang):
     m=re.fullmatch(r'('+ '|'.join(PAGES)+r')\.html([?#].*)?',url)
@@ -48,8 +48,9 @@ def build():
             alternates=''.join(f'<link rel="alternate" hreflang="{code}" href="https://pulse8company.github.io/{target(page,code)}">' for code in LANGS)
             alternates+=f'<link rel="alternate" hreflang="x-default" href="https://pulse8company.github.io/{page}.html"><link rel="canonical" href="https://pulse8company.github.io/{target(page,lang)}">'
             s=s.replace('</head>',f'<!-- languages:start -->{alternates}<!-- languages:end --><link rel="stylesheet" href="i18n.css?v={VERSION}"></head>')
-            links=''.join(f'<a href="{target(page,code)}" lang="{code}" hreflang="{code}" title="{name}" aria-label="{name}"'+(' aria-current="page"' if lang==code else '')+f'>{code.upper()}</a>' for code,name in LANGS.items())
-            switch=f'<!-- languages:start --><nav class="language-switch" aria-label="{LABELS[lang]}"><span aria-hidden="true">{LABELS[lang]}</span>{links}</nav><!-- languages:end -->'
+            links=''.join(f'<a href="{target(page,code)}" lang="{code}" hreflang="{code}"'+(' aria-current="page"' if lang==code else '')+f'><span aria-hidden="true">{code.upper()}</span>{name}</a>' for code,name in LANGS.items())
+            # Compact dropdown: works without JavaScript; i18n.js only adds close-on-outside-click.
+            switch=f'<!-- languages:start --><details class="language-switch"><summary aria-label="{LABELS[lang]}: {LANGS[lang]}">{lang.upper()}</summary><nav aria-label="{LABELS[lang]}">{links}</nav></details><!-- languages:end -->'
             s=s.replace('</header>',switch+'</header>') if '</header>' in s else s.replace('</nav>','</nav>'+switch,1)
             runtime=(f'<script src="locales/{lang}.js?v={VERSION}"></script>' if lang!='en' else '')+f'<script src="i18n.js?v={VERSION}"></script>'
             # Start before the interactive scripts so their changes are localized too.

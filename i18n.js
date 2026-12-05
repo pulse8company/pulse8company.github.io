@@ -18,6 +18,9 @@
       for(const child of node.childNodes)localize(child);
     }
   }
+  // Language dropdown: close on outside click or Escape.
+  document.addEventListener('click',e=>{document.querySelectorAll('.language-switch[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.language-switch[open]').forEach(d=>{d.removeAttribute('open');d.querySelector('summary').focus()})});
   if(lang==='en')return;
   localize(document.body);
   const observer=new MutationObserver(records=>{
