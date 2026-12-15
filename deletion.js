@@ -1,5 +1,6 @@
-if (new URLSearchParams(location.search).get('game') === 'feed-the-animals') {
-  document.querySelector('#deletion-form select[name="game"]').value = 'feed-the-animals';
+const requestGame=new URLSearchParams(location.search).get('game');
+if(['feed-the-animals','white-trail'].includes(requestGame)){
+  document.querySelector('#deletion-form select[name="game"]').value=requestGame;
 }
 const translateMail=window.pulse8Translate||((text)=>text);
 document.getElementById('deletion-form').addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.currentTarget);const body=`${translateMail('Data deletion request')}\n\n${translateMail('Name:')} ${data.get('name')}\n${translateMail('Email:')} ${data.get('email')}\n${translateMail('Game:')} ${data.get('game')}\n${translateMail('Account/player ID:')} ${data.get('account')||translateMail('Not provided')}\n${translateMail('Request:')} ${data.get('scope')}\n\n${data.get('message')||''}`;const link=document.getElementById('deletion-draft');link.href='mailto:pulse8company@gmail.com?subject='+encodeURIComponent(translateMail('Data deletion request')+' — '+data.get('game'))+'&body='+encodeURIComponent(body);link.hidden=false;document.getElementById('deletion-status').textContent='Your email request is ready. Open it below, then review and send it. Nothing has been sent yet.';});

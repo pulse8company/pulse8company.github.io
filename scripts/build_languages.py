@@ -52,7 +52,7 @@ def build():
             # Compact dropdown: works without JavaScript; i18n.js only adds close-on-outside-click.
             switch=f'<!-- languages:start --><details class="language-switch"><summary aria-label="{LABELS[lang]}: {LANGS[lang]}">{lang.upper()}</summary><nav aria-label="{LABELS[lang]}">{links}</nav></details><!-- languages:end -->'
             s=s.replace('</header>',switch+'</header>') if '</header>' in s else s.replace('</nav>','</nav>'+switch,1)
-            runtime_version='20261205d' if page=='index' else VERSION
+            runtime_version='20261215a' if page=='index' else VERSION
             runtime=(f'<script src="locales/{lang}.js?v={runtime_version}"></script>' if lang!='en' else '')+f'<script src="i18n.js?v={VERSION}"></script>'
             # Start before the interactive scripts so their changes are localized too.
             pos=s.find('<script',s.find('</footer>'))

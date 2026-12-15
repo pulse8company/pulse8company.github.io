@@ -2,3 +2,11 @@
 
 @media(min-width:851px){.catalog-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1}.catalog-copy p:last-of-type{flex:1}}
 @media(min-width:1080px){.more-games-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-game{padding:18px;gap:14px}.catalog-game>img{width:72px;height:72px;border-radius:16px}}
+
+/* White Trail */
+#white-trail {background:linear-gradient(120deg,#102f47,#102e31);border-color:#548687}
+.trail-status {display:block;color:#b8f5e1;font-size:14px;font-weight:600;line-height:1.45}
+.home .catalog-game .trail-preview {display:inline-flex;margin-top:12px;color:#dcf7ff;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.home .whitetrail .concept-frame img {object-position:42% 50%}
+@media(min-width:1180px){body.home #game-tabs{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}body.home #game-tabs .game-tab{min-width:0;padding:12px 9px;gap:8px}body.home #game-tabs .game-tab>img{width:37px;height:37px}body.home #game-tabs .tab-arrow{display:none}}
+@media(min-width:721px) and (max-width:1179px){body.home #game-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
